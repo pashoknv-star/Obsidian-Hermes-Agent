@@ -1,0 +1,10 @@
+#!/bin/sh
+# vault-git "<message>" : commit all vault changes (as obsidian), then run the git breaker check.
+set -e
+cd /srv/obsidian
+G="git --git-dir=/srv/obsidian/vault.git --work-tree=/srv/obsidian/vault"
+$G add -A
+if $G diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+$G commit -q -m "${1:-auto}" 
+$G log -1 --format='%h %s'
+exec /usr/bin/python3 /srv/obsidian/app/vault_guard.py check-git HEAD

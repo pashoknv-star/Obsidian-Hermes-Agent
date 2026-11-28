@@ -1,0 +1,11 @@
+.stfolder/
+.stversions/
+.trash/
+.obsidian/workspace.json
+.obsidian/workspaces.json
+.obsidian/cache/
+~*
+*.tmp
+Thumbs.db
+.syncthing.*
+~syncthing~*

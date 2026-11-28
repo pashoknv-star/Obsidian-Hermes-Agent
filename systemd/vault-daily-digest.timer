@@ -1,0 +1,10 @@
+[Unit]
+Description=Create the Obsidian daily Git digest
+
+[Timer]
+OnCalendar=*-*-* 23:45:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

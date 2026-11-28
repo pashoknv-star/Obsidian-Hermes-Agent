@@ -1,0 +1,2 @@
+#!/bin/sh
+cd /srv/obsidian && VAULT_ROOT=/srv/obsidian/fixture VAULT_INDEX_DB=/srv/obsidian/state/fixture.db exec /usr/bin/python3 /srv/obsidian/app/vault_mcp.py

@@ -1,0 +1,17 @@
+[Unit]
+Description=Obsidian deterministic task queue
+ConditionPathExists=!/srv/obsidian/state/BREAKER_TRIPPED
+After=syncthing@obsidian.service vault-guard.service
+
+[Service]
+Type=oneshot
+User=obsidian
+Group=obsidian
+ExecStart=/usr/bin/flock -n -E 0 /srv/obsidian/state/queue.lock /usr/bin/python3 /srv/obsidian/app/vault_queue.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/obsidian
+ReadOnlyPaths=/srv/obsidian/app /srv/obsidian/imports /srv/obsidian/.local /srv/obsidian/state/secrets
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=256M

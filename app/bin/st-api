@@ -1,0 +1,5 @@
+#!/bin/sh
+# usage: st-api METHOD PATH [JSON]  (runs as obsidian; API key from Syncthing config)
+K=$(sed -n 's:.*<apikey>\(.*\)</apikey>.*:\1:p' /srv/obsidian/.local/state/syncthing/config.xml)
+if [ -n "$3" ]; then exec curl -sS -m 30 -X "$1" -H "X-API-Key: $K" -H 'Content-Type: application/json' -d "$3" "http://127.0.0.1:8384$2"
+else exec curl -sS -m 70 -X "$1" -H "X-API-Key: $K" "http://127.0.0.1:8384$2"; fi

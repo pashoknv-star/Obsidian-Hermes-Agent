@@ -1,0 +1,12 @@
+[Unit]
+Description=Obsidian vault hourly git snapshot + breaker check
+[Service]
+Type=oneshot
+User=obsidian
+Group=obsidian
+ExecStart=/srv/obsidian/app/bin/vault-git "hourly snapshot"
+SuccessExitStatus=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/obsidian/vault.git /srv/obsidian/state /srv/obsidian/vault
+ProtectHome=true

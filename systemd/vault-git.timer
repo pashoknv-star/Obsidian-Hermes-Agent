@@ -1,0 +1,8 @@
+[Unit]
+Description=Hourly git snapshot of the Obsidian vault
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=120
+[Install]
+WantedBy=timers.target

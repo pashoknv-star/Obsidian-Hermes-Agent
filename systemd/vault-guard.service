@@ -1,0 +1,18 @@
+[Unit]
+Description=Obsidian vault circuit breaker (Syncthing disk events)
+After=syncthing@obsidian.service
+Wants=syncthing@obsidian.service
+[Service]
+User=obsidian
+Group=obsidian
+ExecStart=/usr/bin/python3 /srv/obsidian/app/vault_guard.py daemon
+Restart=always
+RestartSec=10
+MemoryMax=80M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/obsidian/state
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

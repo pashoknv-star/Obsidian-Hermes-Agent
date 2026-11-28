@@ -1,0 +1,23 @@
+[Unit]
+Description=Obsidian Telegram Inbox capture (@AutomateThat_bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=obsidian
+Group=obsidian
+WorkingDirectory=/srv/obsidian
+ExecStart=/usr/bin/python3 /srv/obsidian/app/vault_tg_inbox.py
+Restart=always
+RestartSec=10
+RestartPreventExitStatus=78
+MemoryMax=100M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/obsidian/vault/Inbox /srv/obsidian/state /srv/obsidian/staging
+
+[Install]
+WantedBy=multi-user.target

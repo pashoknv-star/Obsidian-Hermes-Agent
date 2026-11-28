@@ -1,0 +1,15 @@
+[Unit]
+Description=Obsidian vault restic backup to HP (13-day success gate)
+
+[Service]
+Type=oneshot
+User=obsidian
+Group=obsidian
+WorkingDirectory=/srv/obsidian
+ExecStart=/usr/bin/python3 /srv/obsidian/app/vault_backup.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/obsidian/state
+MemoryMax=512M

@@ -1,0 +1,16 @@
+[Unit]
+Description=Obsidian deterministic daily Git digest
+ConditionPathExists=!/srv/obsidian/state/BREAKER_TRIPPED
+
+[Service]
+Type=oneshot
+User=obsidian
+Group=obsidian
+ExecStart=/usr/bin/python3 /srv/obsidian/app/vault_daily_digest.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/obsidian
+ReadOnlyPaths=/srv/obsidian/app /srv/obsidian/imports /srv/obsidian/.local /srv/obsidian/state/secrets
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=256M

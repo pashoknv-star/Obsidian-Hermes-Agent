@@ -1,0 +1,10 @@
+[Unit]
+Description=Check whether Obsidian backup is due (actual backups at most once per 13 days)
+
+[Timer]
+OnCalendar=*-*-* 12:00:00
+Persistent=true
+Unit=vault-backup.service
+
+[Install]
+WantedBy=timers.target
